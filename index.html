@@ -99,9 +99,17 @@ body{padding-left:max(7px,env(safe-area-inset-left));padding-right:max(7px,env(s
   .touch-btn,.icon-btn,.primary,.secondary{transition:none!important}
 }
 
+
+/* FORCE TOUCH CONTROLS ON TOUCH DEVICES (including Chrome desktop-site mode) */
+html.touch-device .touch-controls{display:flex !important; visibility:visible !important; opacity:1 !important; z-index:6 !important; pointer-events:none !important;}
+html.touch-device .touch-controls .touch-btn{pointer-events:auto !important;display:inline-flex !important;align-items:center;justify-content:center;min-width:48px;min-height:48px;}
+html.touch-device .touch-controls{bottom:max(10px,env(safe-area-inset-bottom));left:10px;right:10px;}
+@media(max-width:700px){html.touch-device .touch-controls{display:flex !important;}}
+
 </style>
 </head>
 <body>
+<script>try{if((navigator.maxTouchPoints||0)>0||("ontouchstart" in window)){document.documentElement.classList.add("touch-device");}}catch(e){}</script>
 <main class="app">
  <header class="top"><div class="brand"><div class="logo">🚙</div><div><h1>TOY CLIMBER</h1><p>Hill Drive • endless off-road challenge</p></div></div><div class="top-tag">ARCADE DRIVE / 01</div></header>
  <section class="stage" id="stage">
